@@ -1,43 +1,45 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Download } from "lucide-react";
 import ProjectsSection from "@/components/ProjectsSection";
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0d] px-4 py-6 text-zinc-100 md:px-8 md:py-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/10 bg-[#101014]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,255,255,0.05),transparent_48%),radial-gradient(circle_at_80%_80%,rgba(255,255,255,0.03),transparent_48%)]" />
+    <main className="min-h-screen bg-[#07080b] px-4 py-6 text-zinc-100 md:px-8 md:py-8">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0d]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(34,211,238,0.08),transparent_36%),radial-gradient(circle_at_82%_18%,rgba(168,85,247,0.08),transparent_34%)]" />
 
         <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-5 md:px-8">
-          <nav className="mb-10 flex items-center justify-between border-b border-white/10 pb-4 text-sm">
-            <div className="flex items-center gap-7 text-zinc-400">
-              <span className="font-semibold tracking-[0.2em] text-zinc-200">VV</span>
-              <Link href="/projects" className="text-zinc-100">
-                Projects
+          <nav className="mb-12 flex items-center justify-between border-b border-white/10 pb-4 text-sm">
+            <div className="flex items-center gap-6 text-zinc-400">
+              <Link href="/" className="font-semibold tracking-[0.18em] text-zinc-200">
+                N. VEDA VARSHIT
               </Link>
               <Link href="/" className="transition hover:text-zinc-100">
-                About
+                Home
               </Link>
-              <Link href="/skills" className="transition hover:text-zinc-100">
+              <Link href="/#skills" className="hidden transition hover:text-zinc-100 sm:inline">
                 Skills
-              </Link>
-              <Link href="/" className="transition hover:text-zinc-100">
-                Achievements
               </Link>
             </div>
 
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-white/15 bg-white/2 text-zinc-200 hover:bg-white/10"
+            <a
+              href="/resume.pdf"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-3.5 py-2 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.08]"
             >
-              Download CV
-            </Button>
+              Resume
+              <Download className="h-3.5 w-3.5" />
+            </a>
           </nav>
 
-          <h1 className="mb-2 text-5xl font-semibold tracking-tight text-zinc-100">Projects</h1>
-          <p className="mb-6 max-w-3xl text-sm text-zinc-400 sm:text-base">
-            Evaluation layer: systems, scale, architecture decisions, and production behavior.
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-200/80">
+            project archive
+          </p>
+          <h1 className="mt-3 max-w-4xl text-5xl font-semibold tracking-tight text-zinc-100">
+            Systems, architecture decisions, and production behavior.
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-400">
+            A deeper archive of backend, AI, and systems projects presented by the
+            engineering problems they solve.
           </p>
           <ProjectsSection />
         </div>

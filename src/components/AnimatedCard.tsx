@@ -2,9 +2,10 @@
 
 import { motion, MotionValue, useTransform } from "framer-motion";
 import ProjectCard from "@/components/ProjectCard";
+import type { Project } from "@/data/projects";
 
 type Props = {
-  project: any;
+  project: Project;
   index: number;
   progressIndex: MotionValue<number>;
   total: number;

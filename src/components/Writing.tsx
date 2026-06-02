@@ -1,69 +1,66 @@
+import MotionSection from "@/components/MotionSection";
+
+const principles = [
+  {
+    title: "Start from behavior",
+    body: "Before choosing tools, I map state, ownership, permissions, failure modes, and the pressure the system will face.",
+  },
+  {
+    title: "Make intelligence useful",
+    body: "AI belongs inside a thoughtful architecture: retrieval, ranking, constraints, feedback, and clear product value.",
+  },
+  {
+    title: "Design for change",
+    body: "Good systems leave room for new roles, new workflows, retries, audit trails, and operational visibility.",
+  },
+];
+
 export default function Writing() {
   return (
-    <section className="mx-auto max-w-6xl w-full border-b border-white/10 px-5 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 lg:py-20 bg-linear-to-r from-[#0a0a0d]/95 via-[#0a0a0d]/70 to-[#0a0a0d]/30">
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl">
-          <h2 className="mb-6 text-3xl font-semibold text-zinc-100 sm:mb-8">
-            System Builder / Tinkerer / Explorer
+    <MotionSection
+      id="philosophy"
+      className="w-full border-b border-white/10 px-5 py-16 sm:px-6 md:px-8 lg:py-24"
+    >
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.95fr_1.05fr] md:items-start">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-violet-200/80">
+            engineering philosophy
+          </p>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-zinc-100 sm:text-5xl">
+            Built from curiosity. Driven by understanding.
           </h2>
+        </div>
 
-          <div className="space-y-5 text-base leading-relaxed text-zinc-300 sm:space-y-6 sm:text-lg">
-            <p>
-              I build systems and try to understand how they behave beyond just making them work.
-            </p>
-
-            <p>
-              I didn't start with a fixed goal of becoming a "full stack engineer." I just kept getting
-              curious about how things actually work — why some systems scale, why others fail, and
-              what really happens underneath the abstractions we use every day. That curiosity slowly
-              turned into building.
-            </p>
-
-            <p>
-              Over time, I've worked on backend systems, multi-tenant architectures, and AI-powered
-              applications. I've built systems used by 1200+ users, including a ticketing platform with
-              role-based access control, workflow automation, and structured data handling.
-            </p>
-
-            <p>
-              Working on real systems pushed me to think beyond features — focusing on reliability,
-              system design, and how things behave as they scale.
-            </p>
-
-            <p>
-              I tend to approach problems by breaking them down to first principles and rebuilding them
-              in a way that feels simple, predictable, and scalable. I care about how systems evolve —
-              not just how they work initially.
-            </p>
-
-            <p>
-              More recently, I've been exploring how AI systems move from experiments to something
-              actually useful — not just calling APIs, but designing systems where intelligence fits
-              naturally into the architecture.
-            </p>
-
-            <p>
-              I've also worked on applied machine learning problems like fraud detection and battery
-              health prediction, and explored reinforcement learning and robotics — which changed how I
-              think about decision-making systems.
-            </p>
-
-            <p>
-              I don't see myself as someone who just writes code. I'm more interested in building systems
-              that are reliable, scalable, and actually useful.
-            </p>
-
-            <p>
-              Right now, I'm focused on backend engineering, system design, and AI integration — and
-              working on problems that require both deep thinking and practical execution.
-            </p>
-
-            <p className="pt-2 text-sm italic text-zinc-400 sm:pt-3">
-              I prefer thinking in systems over just building features.
-            </p>
-          </div>
+        <div className="space-y-6 text-base leading-8 text-zinc-400">
+          <p>
+            I did not become interested in software through a single label like frontend,
+            backend, or AI. I kept getting pulled toward the same question: why do some
+            systems stay understandable as they grow, while others become fragile?
+          </p>
+          <p>
+            That curiosity turned into building backend-heavy products, multi-tenant workflows,
+            AI-powered applications, and low-level systems projects. The common thread is
+            architecture: data shape, system boundaries, failure paths, and the way users
+            experience reliability.
+          </p>
+          <p className="text-zinc-200">
+            I care about systems that are not only functional, but predictable, observable,
+            and useful under real constraints.
+          </p>
         </div>
       </div>
-    </section>
+
+      <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-3">
+        {principles.map((principle, index) => (
+          <article key={principle.title} className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+              principle 0{index + 1}
+            </p>
+            <h3 className="mt-4 text-lg font-semibold text-zinc-100">{principle.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-zinc-400">{principle.body}</p>
+          </article>
+        ))}
+      </div>
+    </MotionSection>
   );
 }

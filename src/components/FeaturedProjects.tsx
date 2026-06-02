@@ -1,32 +1,41 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { featuredProjects } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 
 export default function FeaturedProjects() {
-  const projects = featuredProjects.slice(0, 6);
+  const [primary, ...rest] = featuredProjects;
 
   return (
-    <section id="featuredProjects" className="relative mx-auto w-full border-b border-white/10 px-5 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 lg:py-20">
+    <section id="featuredProjects" className="relative w-full border-b border-white/10 px-5 py-16 sm:px-6 md:px-8 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 sm:mb-10 md:mb-12">
-          <h2 className="text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl md:text-5xl">
-            Featured Systems
-          </h2>
-          <p className="mt-3 text-base text-zinc-400 sm:text-lg">
-            Selected systems that reflect my approach to backend architecture, AI integration, and scalable design.
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-end"
+        >
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-200/80">
+              selected systems
+            </p>
+            <h2 className="mt-3 text-4xl font-semibold tracking-tight text-zinc-100 sm:text-5xl">
+              Engineering work with system shape.
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-zinc-400 md:justify-self-end">
+            Each project is presented as a small case study: the problem, architecture
+            choices, production constraints, and the kind of engineering judgment it required.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="projects-scrollbar -mx-5 overflow-x-auto px-5 pb-2 snap-x snap-mandatory scroll-px-5 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:-mx-8 md:px-8 md:scroll-px-8">
-          <div className="grid auto-cols-[85%] grid-flow-col gap-4 sm:auto-cols-[65%] md:auto-cols-[52%] lg:auto-cols-[40%]">
-            {projects.map((project) => (
-              <div key={project.title} className="snap-start">
-                <ProjectCard
-                  project={project}
-                  className="h-full border-white/15 bg-black/70 backdrop-blur-md shadow-xl"
-                />
-              </div>
+        <div className="grid gap-5">
+          <ProjectCard project={primary} featured className="min-h-[560px]" />
+          <div className="grid gap-5 lg:grid-cols-2">
+            {rest.map((project) => (
+              <ProjectCard key={project.title} project={project} />
             ))}
           </div>
         </div>
